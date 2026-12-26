@@ -9,7 +9,7 @@ all: looped_demo
 # regenerate src/weights.h from the analytic weight writing (write_weights.py)
 weights: src/weights.h
 
-src/weights.h: write_weights.py weights/maze.json
+src/weights.h: write_weights.py weights/maze.json weights/maze.npz
 	$(PY) write_weights.py --header
 
 looped_demo: src/main.cpp src/weights.h

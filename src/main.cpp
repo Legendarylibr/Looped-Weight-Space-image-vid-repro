@@ -6,8 +6,9 @@
 // g++ and ffmpeg; weights come from src/weights.h (write_weights.py --header).
 //
 // The engine mirrors the paper's run.py exactly: sparse matmul is a
-// per-column reduction over entries in lexsort (row, col) order — the same
-// sums numpy's np.add.reduceat produces — and softmax subtracts the row max.
+// per-column reduction over entries in np.lexsort((r, c)) order (c primary,
+// r secondary — the same group ordering np.add.reduceat sums) and softmax
+// subtracts the row max.
 // MIT license: derived from mbzuai-oryx/LoopedWSP (c) 2026 Elsayed & Heakl.
 
 #include <algorithm>
@@ -389,7 +390,7 @@ static void render_frame(size_t t, const std::string& s, size_t n, const std::ve
               W, H, 220, 224, 235);
     draw_text(frame, 24, 46, "loop " + std::to_string(t) + "   |   cells on path: "
               + std::to_string(ocount) + " / " + std::to_string(path.size()), W, H, 150, 158, 175);
-    draw_text(frame, 24, H - 40, "real per-loop state of the 19,936-weight transformer (numpy, no training)",
+    draw_text(frame, 24, H - 40, "real per-loop state of the 19,936-weight transformer (C++, no training)",
               W, H, 110, 116, 132);
 }
 

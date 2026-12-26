@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The weight writing: rebuilds the maze transformer's 19,936 weights analytically.
+"""The weight writing: rebuilds the maze transformer's weights analytically.
+(19,936 dense; the sparse .npz stores 922 nonzeros.)
 
 Every tensor below is set by a formula or a closed rule — no training, no fitting
 (rule 2 of the paper's writing brief, writing/01_maze_hard_network_brief.txt).

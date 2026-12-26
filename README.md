@@ -5,8 +5,9 @@ LLM-Written Transformers for Long Algorithmic Reasoning**
 (Elsayed et al., MBZUAI, [arXiv:2612.41432](https://arxiv.org/abs/2612.41432),
 2026; code: [mbzuai-oryx/LoopedWSP](https://github.com/mbzuai-oryx/LoopedWSP)).
 
-Fully self-contained: the paper's 19,936 maze weights and their config ship in
-`weights/` (MIT licensed), the engine is a **C++ port** of the paper's `run.py`
+Fully self-contained: the paper's maze weights and their config ship in
+`weights/` (MIT licensed) — 19,936 dense weights (922 nonzeros stored), the
+paper's exact parameter count — the engine is a **C++ port** of the paper's `run.py`
 maze subset — same sparse matmul ordering, same softmax, same per-loop readout
 capture — and the write that produced the weights is in `write_weights.py`.
 Clone nothing, train nothing, one binary, `g++` + ffmpeg only.
@@ -27,8 +28,9 @@ file as the argument (`./looped_demo my_maze.txt`, any side up to 128), rows of
 
 ## The weight writing
 
-The paper's central claim is that the 19,936 weights were **written, not
-trained**: an LLM set every tensor analytically, subject to the rules in
+The paper's central claim is that the 19,936 weights (dense count; 922 stored as
+nonzeros) were **written, not trained**: an LLM set every tensor analytically,
+subject to the rules in
 [`writing/01_maze_hard_network_brief.txt`](writing/01_maze_hard_network_brief.txt)
 ("no gradient-based optimisation… every tensor is set analytically by formulas").
 This repo contains that writing in two forms:
@@ -66,7 +68,7 @@ the paper's brief + the shipped weights.
 An LLM (Claude Opus 5.5) writes the weights of a small transformer by hand — no
 training — and the same single block **loops** over the input, advancing a
 shortest-path search one step per loop. The written maze transformer has only
-19,936 weights, cost about $19 in tokens, and solves **100%** of Maze-Hard test
+   19,936 weights (dense count), cost about $19 in tokens, and solves **100%** of Maze-Hard test
 mazes — where gradient descent on the *same architecture* solves **0%**. Because
 the loop repeats one deterministic step, the weights generalize far beyond what
 they were checked on: the same 19,936 weights solve 60×60 and 100×100 mazes
@@ -103,7 +105,7 @@ D<L<R<U smallest`).
 
 ```
 weights/                the written transformer's weights + config (vendored)
-  maze.npz              19,936 weights (shipped + regenerable via write_weights.py)
+  maze.npz              19,936 dense weights, 922 nonzeros (shipped + regenerable)
   maze.json             architecture config
 write_weights.py        the weight writing: analytic formulas -> npz / src/weights.h (bit-verified)
 writing/                the writing instructions (vendored briefs, MIT)
