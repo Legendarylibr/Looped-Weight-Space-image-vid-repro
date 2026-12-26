@@ -1,0 +1,3 @@
+looped_demo
+*.o
+__pycache__/
